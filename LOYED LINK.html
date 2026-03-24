@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOYED STORE | LUXURY GAMING HUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #00f7ff;
+            --secondary: #7000ff;
+            --binance-gold: #f3ba2f;
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-dark);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* خلفية سينمائية متحركة */
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #0d121f 0%, #050505 100%);
+            z-index: -2;
+        }
+
+        .animated-blob {
+            position: fixed;
+            width: 600px; height: 600px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            filter: blur(120px);
+            border-radius: 50%;
+            opacity: 0.1;
+            top: -10%; left: -10%;
+            animation: float 15s infinite alternate ease-in-out;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0) rotate(0deg); }
+            to { transform: translate(40vw, 40vh) rotate(360deg); }
+        }
+
+        /* الهيدر */
+        header {
+            text-align: center;
+            padding: 100px 20px 60px;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(to bottom, #fff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(0, 247, 255, 0.4));
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 1px;
+        }
+
+        /* حاوية المنتجات */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .product-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 40px 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px rgba(0, 247, 255, 0.15);
+        }
+
+        .product-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            margin-bottom: 15px;
+            transform: translateZ(50px);
+        }
+
+        .product-card .price-tag {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 25px;
+            transform: translateZ(30px);
+        }
+
+        /* أزرار النيون */
+        .btn-buy {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: #fff;
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .btn-buy::after {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; width: 0; height: 100%;
+            background: var(--primary);
+            z-index: -1;
+            transition: 0.4s ease;
+        }
+
+        .btn-buy:hover { color: #000; box-shadow: 0 0 25px var(--primary); }
+        .btn-buy:hover::after { width: 100%; }
+
+        /* قسم الدفع والمعلومات */
+        .info-section {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));
+        }
+
+        .info-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary);
+            margin-bottom: 50px;
+            font-size: 28px;
+        }
+
+        .info-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            padding: 25px;
+            border-radius: 20px;
+            min-width: 280px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.3s;
+        }
+
+        .info-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-5px); }
+
+        .info-card img { width: 40px; height: 40px; object-fit: contain; }
+
+        /* تخصيص بينانس */
+        .binance-card { border-color: rgba(243, 186, 47, 0.2); cursor: pointer; }
+        .binance-card:active { transform: scale(0.95); }
+
+        /* النافذة المنبثقة */
+        #popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-box {
+            background: #111;
+            border: 2px solid var(--primary);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        /* التذييل */
+        footer {
+            padding: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255,255,255,0.3);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 45px; }
+            .container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-overlay"></div>
+<div class="animated-blob"></div>
+
+<header>
+    <h1>LOYED STORE</h1>
+    <p>The Future of Premium Gaming Software</p>
+</header>
+
+<section class="container">
+    <div class="product-card" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
+        <h2>Fluorite (iOS)</h2>
+        <span class="price-tag">$25</span>
+        <button class="btn-buy" onclick="openOrder('Fluorite (iOS)', 25)">اطلب الآن</button>
+    </div>
+
+    <div class="product-card" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
+        <h2>SONIC MODE</h2>
+        <span class="price-tag">$15</span>
+        <button class="btn-buy" onclick="openOrder('SONIC MODE', 15)">اطلب الآن</button>
+    </div>
+
+    <div class="product-card" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
+        <h2>LOL HUNA CHEAT</h2>
+        <span class="price-tag">$15</span>
+        <button class="btn-buy" onclick="openOrder('LOL HUNA CHEAT', 15)">اطلب الآن</button>
+    </div>
+
+    <div class="product-card" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
+        <h2>MIGUL LITE</h2>
+        <span class="price-tag">$14</span>
+        <button class="btn-buy" onclick="openOrder('MIGUL LITE', 14)">اطلب الآن</button>
+    </div>
+
+    <div class="product-card" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
+        <h2>MIGUL PRO</h2>
+        <span class="price-tag">$16</span>
+        <button class="btn-buy" onclick="openOrder('MIGUL PRO', 16)">اطلب الآن</button>
+    </div>
+
+    <div class="product-card" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
+        <h2>CERTIFICATE</h2>
+        <span class="price-tag">$8</span>
+        <button class="btn-buy" onclick="openOrder('CERTIFICATE', 8)">اطلب الآن</button>
+    </div>
+</section>
+
+<section class="info-section">
+    <h3 class="info-title">CONTACT & PAYMENT</h3>
+    
+    <div class="info-cards">
+        <div class="info-card binance-card" onclick="copyId()" title="اضغط لنسخ المعرف">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Binance_Logo.svg" alt="Binance">
+            <div style="text-align: right;">
+                <p style="color: var(--binance-gold); font-weight: bold; font-size: 12px; margin: 0;">BINANCE ID (Tap to Copy)</p>
+                <p id="binanceID" style="font-family: 'Orbitron'; font-size: 18px; letter-spacing: 1px;">1143306838</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+            <p style="direction: ltr;">+216 27395934</p>
+        </div>
+
+        <div class="info-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
+            <p>@cls_mer</p>
+        </div>
+    </div>
+
+    <div style="margin-top: 50px;">
+        <p>Telegram Bot for Resellers: <a href="https://t.me/loyed_cheat_bot" style="color: var(--primary); text-decoration: none;">@loyed_cheat_bot</a></p>
+    </div>
+</section>
+
+<footer>
+    © 2026 LOYED STORE - MADE WITH PASSION FOR GAMERS
+</footer>
+
+<div id="popup">
+    <div class="popup-box">
+        <h3 style="margin-bottom: 25px;">اختر وسيلة التواصل</h3>
+        <button class="btn-buy" style="margin: 10px; width: 80%;" id="btnWA">WhatsApp</button>
+        <button class="btn-buy" style="margin: 10px; width: 80%; border-color: #0088cc;" id="btnTG">Telegram</button>
+        <p onclick="closeOrder()" style="cursor: pointer; margin-top: 20px; color: #555;">إلغاء الأمر</p>
+    </div>
+</div>
+
+<script>
+    let currentProd = '';
+    let currentPrice = 0;
+
+    // تفعيل تأثير الـ 3D
+    VanillaTilt.init(document.querySelectorAll(".product-card"), {
+        max: 15,
+        speed: 400,
+        glare: true,
+        "max-glare": 0.3,
+    });
+
+    function openOrder(name, price) {
+        currentProd = name;
+        currentPrice = price;
+        document.getElementById('popup').style.display = 'flex';
+    }
+
+    function closeOrder() {
+        document.getElementById('popup').style.display = 'none';
+    }
+
+    // وظيفة نسخ ايدي بينانس
+    function copyId() {
+        const idText = document.getElementById('binanceID').innerText;
+        navigator.clipboard.writeText(idText).then(() => {
+            alert("✅ تم نسخ Binance ID: " + idText);
+        });
+    }
+
+    document.getElementById('btnWA').onclick = () => {
+        let msg = `Hello LOYED STORE! I want to buy: ${currentProd} ($${currentPrice})`;
+        window.open(`https://wa.me/21627395934?text=${encodeURIComponent(msg)}`, '_blank');
+        closeOrder();
+    };
+
+    document.getElementById('btnTG').onclick = () => {
+        let msg = `Hello! I want to purchase "${currentProd}" for $${currentPrice}.`;
+        window.open(`https://t.me/loyed_cheat_bot?start=${encodeURIComponent(msg)}`, '_blank');
+        closeOrder();
+    };
+</script>
+
+</body>
+</html>
